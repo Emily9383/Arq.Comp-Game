@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="public/jogo.css">
+</head>
+
+<body>
+    <header class="header">
+        <section>
+            <a href="index.html">
+                <img src="public/imagem/logo.png" alt="logo" class="logo">
+            </a>
+
+            <nav class="navbar">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="quiz.html">Quiz</a>
+                </li>
+            </nav>
+        </section>
+    </header>
+    <div class="img">
+        <img class="gato" src="public/imagem/quiz-gato.png" alt="gato-quiz">
+        <img class="totoro" src="public/imagem/quiz.totoro.png" alt="jogo-totoro">
+
+    </div>
+
+    <div class="app">
+        <div class="quiz">
+            <h2 id="pergunta">1. Muitas vezes referida como o 'cérebro' do computador, qual é a unidade de hardware
+                encarregada de interpretar e executar as instruções dos programas, processar dados e coordenar o fluxo
+                de informações no sistema?</h2>
+            <div id="resposta-bnt">
+                <button class="btn"> A) Answer 1 </button>
+                <button class="btn"> B) Answer 2 </button>
+                <button class="btn"> C) Answer 3 </button>
+                <button class="btn"> D) Answer 4 </button>
+            </div>
+            <button id="proximobtn">Próximo</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
+<script>
+
+    const perguntasQuiz = [
+        {
+            pergunta: "Muitas vezes referida como o 'cérebro' do computador, qual é a unidade de hardware encarregada de interpretar e executar as instruções dos programas, processar dados e coordenar o fluxo de informações no sistema?",
+            resposta: [
+                { id: 1, texto: "A) Unidade Central de Processamento (CPU)", correta: true },
+                { id: 2, texto: "B) Unidade de Controle de Barramento (BCU)", correta: false },
+                { id: 3, texto: "C) Placa-Mãe (Motherboard)", correta: false },
+                { id: 4, texto: "D) Memória de Acesso Aleatório (RAM)", correta: false }
+            ]
+        },
+        {
+            pergunta: "Dentro de um processador moderno, qual componente específico é dedicado exclusivamente a realizar operações matemáticas (como adição e subtração) e decisões booleanas (como comparações lógicas E/OU)?",
+            resposta: [
+                { id: 1, texto: "A) Unidade de Controle (UC)", correta: false },
+                { id: 2, texto: "B) Memória Cache L1", correta: false },
+                { id: 3, texto: "C) Unidade de Lógica e Aritmética (ULA)", correta: true },
+                { id: 4, texto: "D) Registrador de Status (Flag Register)", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual tipo de memória interna do processador possui acesso extremamente rápido e armazena dados temporários usados imediatamente pela CPU?",
+            resposta: [
+                { id: 1, texto: "A) RAM", correta: false },
+                { id: 2, texto: "B) Registradores", correta: true },
+                { id: 3, texto: "C) HD", correta: false },
+                { id: 4, texto: "D) Flash", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual memória principal do computador perde seus dados ao desligar a máquina e é usada para armazenar programas em execução?",
+            resposta: [
+                { id: 1, texto: "A) ROM", correta: false },
+                { id: 2, texto: "B) Flash", correta: false },
+                { id: 3, texto: "C) RAM", correta: true },
+                { id: 4, texto: "D) SSD", correta: false }
+            ]
+        },
+        {
+            pergunta: "Em qual tipo de memória ficam armazenadas informações fundamentais para iniciar o computador, como a BIOS?",
+            resposta: [
+                { id: 1, texto: "A) RAM", correta: false },
+                { id: 2, texto: "B) Cache", correta: false },
+                { id: 3, texto: "C) ROM", correta: true },
+                { id: 4, texto: "D) Registradores", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual memória é utilizada para guardar códigos de inicialização e configurações que quase nunca precisam ser modificadas?",
+            resposta: [
+                { id: 1, texto: "A) EPROM", correta: true },
+                { id: 2, texto: "B) RAM", correta: false },
+                { id: 3, texto: "C) Cache", correta: false },
+                { id: 4, texto: "D) DDR", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual tecnologia de memória não volátil permite apagar e regravar informações eletricamente diversas vezes?",
+            resposta: [
+                { id: 1, texto: "A) ROM", correta: false },
+                { id: 2, texto: "B) Flash", correta: true },
+                { id: 3, texto: "C) ULA", correta: false },
+                { id: 4, texto: "D) Registrador", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual tipo de armazenamento é usado para guardar arquivos, sistemas e programas permanentemente, mesmo sem energia elétrica?",
+            resposta: [
+                { id: 1, texto: "A) Cache", correta: false },
+                { id: 2, texto: "B) Memória de Massa", correta: true },
+                { id: 3, texto: "C) Registradores", correta: false },
+                { id: 4, texto: "D) Barramento", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual técnica permite que periféricos transfiram dados diretamente para a memória RAM sem sobrecarregar a CPU?",
+            resposta: [
+                { id: 1, texto: "A) DMA", correta: true },
+                { id: 2, texto: "B) ROM", correta: false },
+                { id: 3, texto: "C) Clock", correta: false },
+                { id: 4, texto: "D) Dual Core", correta: false }
+            ]
+        },
+        {
+            pergunta: "Em barramentos SPI, qual sinal é responsável por selecionar qual dispositivo periférico irá se comunicar com o processador?",
+            resposta: [
+                { id: 1, texto: "A) Address Bus", correta: false },
+                { id: 2, texto: "B) Chip Select", correta: true },
+                { id: 3, texto: "C) Data Bus", correta: false },
+                { id: 4, texto: "D) Clock Bus", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual barramento é responsável por transportar os endereços de memória enviados pela CPU para outros componentes do sistema?",
+            resposta: [
+                { id: 1, texto: "A) Data Bus", correta: false },
+                { id: 2, texto: "B) Address Bus", correta: true },
+                { id: 3, texto: "C) USB Bus", correta: false },
+                { id: 4, texto: "D) Cache Bus", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual barramento tem a função de transportar informações e dados entre processador, memória e periféricos?",
+            resposta: [
+                { id: 1, texto: "A) Control Bus", correta: false },
+                { id: 2, texto: "B) Address Bus", correta: false },
+                { id: 3, texto: "C) Data Bus", correta: true },
+                { id: 4, texto: "D) DMA Bus", correta: false }
+            ]
+        },
+        {
+            pergunta: "Como é chamado o processador que possui dois núcleos de processamento trabalhando em conjunto no mesmo chip?",
+            resposta: [
+                { id: 1, texto: "A) Quad Core", correta: false },
+                { id: 2, texto: "B) Dual Core", correta: true },
+                { id: 3, texto: "C) Single Core", correta: false },
+                { id: 4, texto: "D) Octa Core", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual nome recebe o processador que possui quatro núcleos independentes para executar tarefas simultaneamente?",
+            resposta: [
+                { id: 1, texto: "A) Dual Core", correta: false },
+                { id: 2, texto: "B) Hexa Core", correta: false },
+                { id: 3, texto: "C) Quad Core", correta: true },
+                { id: 4, texto: "D) Single Core", correta: false }
+            ]
+        },
+        {
+            pergunta: "Em qual período os primeiros processadores da linha Intel Core i5 começaram a ser fabricados e lançados no mercado?",
+            resposta: [
+                { id: 1, texto: "A) 1998", correta: false },
+                { id: 2, texto: "B) 2003", correta: false },
+                { id: 3, texto: "C) 2009", correta: true },
+                { id: 4, texto: "D) 2015", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual das alternativas representa uma característica marcante dos processadores Intel Core i5?",
+            resposta: [
+                { id: 1, texto: "A) Possuem desempenho intermediário com ótimo equilíbrio entre custo e performance", correta: true },
+                { id: 2, texto: "B) São usados apenas em servidores industriais", correta: false },
+                { id: 3, texto: "C) Não possuem múltiplos núcleos", correta: false },
+                { id: 4, texto: "D) Funcionam somente em notebooks", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual linha de processadores foi criada para oferecer maior desempenho em tarefas pesadas, jogos e programas profissionais?",
+            resposta: [
+                { id: 1, texto: "A) Intel Pentium", correta: false },
+                { id: 2, texto: "B) Intel Celeron", correta: false },
+                { id: 3, texto: "C) Intel Core i3", correta: false },
+                { id: 4, texto: "D) Intel Core i7", correta: true }
+            ]
+        },
+        {
+            pergunta: "Qual tecnologia presente em muitos modelos Intel Core i7 permite que cada núcleo execute mais de uma tarefa simultaneamente?",
+            resposta: [
+                { id: 1, texto: "A) Bluetooth", correta: false },
+                { id: 2, texto: "B) Hyper-Threading", correta: true },
+                { id: 3, texto: "C) DDR4", correta: false },
+                { id: 4, texto: "D) Cache Bus", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual das opções abaixo é uma vantagem comum dos processadores Intel Core i7 em relação aos modelos i5?",
+            resposta: [
+                { id: 1, texto: "A) Menor capacidade de processamento", correta: false },
+                { id: 2, texto: "B) Menos núcleos", correta: false },
+                { id: 3, texto: "C) Maior desempenho multitarefa", correta: true },
+                { id: 4, texto: "D) Menor velocidade de clock", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual característica está presente tanto nos processadores Intel Core i5 quanto nos Intel Core i7 modernos?",
+            resposta: [
+                { id: 1, texto: "A) Arquitetura multicore", correta: true },
+                { id: 2, texto: "B) Funcionamento apenas sem internet", correta: false },
+                { id: 3, texto: "C) Ausência de memória cache", correta: false },
+                { id: 4, texto: "D) Uso exclusivo em computadores antigos", correta: false }
+            ]
+        },
+        {
+            pergunta: "O que significa dizer que um processador possui múltiplos núcleos?",
+            resposta: [
+                { id: 1, texto: "A) Que ele possui várias fontes de energia", correta: false },
+                { id: 2, texto: "B) Que consegue executar várias tarefas ao mesmo tempo com mais eficiência", correta: true },
+                { id: 3, texto: "C) Que utiliza mais memória RAM automaticamente", correta: false },
+                { id: 4, texto: "D) Que não precisa de sistema operacional", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual recurso dos processadores Intel melhora automaticamente o desempenho aumentando a frequência quando necessário?",
+            resposta: [
+                { id: 1, texto: "A) Turbo Boost", correta: true },
+                { id: 2, texto: "B) BIOS Flash", correta: false },
+                { id: 3, texto: "C) DMA", correta: false },
+                { id: 4, texto: "D) Address Bus", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual tipo de usuário costuma se beneficiar mais de um processador Intel Core i7?",
+            resposta: [
+                { id: 1, texto: "A) Usuários que usam apenas calculadora", correta: false },
+                { id: 2, texto: "B) Pessoas que utilizam jogos pesados, edição de vídeo e multitarefa intensa", correta: true },
+                { id: 3, texto: "C) Usuários que usam apenas documentos simples", correta: false },
+                { id: 4, texto: "D) Pessoas que não utilizam computador", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual componente interno dos processadores ajuda a acelerar o acesso às informações mais utilizadas?",
+            resposta: [
+                { id: 1, texto: "A) Fonte", correta: false },
+                { id: 2, texto: "B) Memória Cache", correta: true },
+                { id: 3, texto: "C) Mouse", correta: false },
+                { id: 4, texto: "D) SSD Externo", correta: false }
+            ]
+        },
+        {
+            pergunta: "Comparado ao Intel Core i5, o Intel Core i7 geralmente possui:",
+            resposta: [
+                { id: 1, texto: "A) Menor desempenho", correta: false },
+                { id: 2, texto: "B) Menos threads e cache", correta: false },
+                { id: 3, texto: "C) Mais cache e melhor capacidade multitarefa", correta: true },
+                { id: 4, texto: "D) Apenas um núcleo", correta: false }
+            ]
+        },
+        {
+            pergunta: "Qual é o principal objetivo da arquitetura moderna dos processadores Intel Core i5 e i7?",
+            resposta: [
+                { id: 1, texto: "A) Diminuir totalmente o uso da memória RAM", correta: false },
+                { id: 2, texto: "B) Melhorar desempenho, eficiência energética e multitarefa", correta: true },
+                { id: 3, texto: "C) Substituir placas de vídeo", correta: false },
+                { id: 4, texto: "D) Eliminar sistemas operacionais", correta: false }
+            ]
+        }
+    ]
+
+    const questionElement = document.getElementById("pergunta");
+
+    const respostaButtons = document.getElementById("resposta-bnt");
+
+    const nextButton = document.getElementById("proximobtn");
+
+    let currentQuestionIndex = 0;
+
+    let score = 0;
+
+    function startQuiz() {
+
+        currentQuestionIndex = 0;
+
+        score = 0;
+
+        nextButton.innerHTML = "Próximo";
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+
+        resetState();
+
+        let currentQuestion = perguntasQuiz[currentQuestionIndex];
+
+        let questionNo = currentQuestionIndex + 1;
+
+        questionElement.innerHTML =
+            questionNo + ". " + currentQuestion.pergunta;
+
+        currentQuestion.resposta.forEach(answer => {
+
+            const button = document.createElement("button");
+
+            button.innerHTML = answer.texto;
+
+            button.classList.add("btn");
+
+            respostaButtons.appendChild(button);
+
+            if (answer.correta) {
+
+                button.dataset.correct = answer.correta;
+            }
+
+            button.addEventListener("click", selectAnswer);
+
+        });
+    }
+
+    function resetState() {
+
+        nextButton.style.display = "none";
+
+        while (respostaButtons.firstChild) {
+
+            respostaButtons.removeChild(respostaButtons.firstChild);
+        }
+    }
+
+    function selectAnswer(e) {
+
+        const selectedBtn = e.target;
+
+        const isCorrect = selectedBtn.dataset.correct === "true";
+
+        if (isCorrect) {
+
+            selectedBtn.classList.add("correta");
+
+            score++;
+
+        } else {
+
+            selectedBtn.classList.add("incorreta");
+        }
+
+        Array.from(respostaButtons.children).forEach(button => {
+
+            if (button.dataset.correct === "true") {
+
+                button.classList.add("correta");
+            }
+
+            button.disabled = true;
+
+        });
+
+        nextButton.style.display = "block";
+    }
+
+    function showScore() {
+
+        resetState();
+
+        questionElement.innerHTML =
+            `Você acertou ${score} de ${perguntasQuiz.length}!`;
+
+        nextButton.innerHTML = "Jogar Novamente";
+
+        nextButton.style.display = "block";
+    }
+
+    function handleNextButton() {
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < perguntasQuiz.length) {
+
+            showQuestion();
+
+        } else {
+
+            showScore();
+        }
+    }
+
+    nextButton.addEventListener("click", () => {
+
+        if (currentQuestionIndex < perguntasQuiz.length) {
+
+            handleNextButton();
+
+        } else {
+
+            startQuiz();
+        }
+    });
+
+    startQuiz();
+
+
+</script>

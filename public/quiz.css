@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Pixelify+Sans:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    /*faz com que a primeira letra comece com maíuscula*/
+}
+
+
+body {
+    background-image: url(../public/imagem/fungo-quiz.png);
+    width: 100%;
+    height: auto;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+.header {
+    position: fixed;
+    background-color: #2d6a77;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 78%;
+    z-index: 99;
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 2.2rem;
+}
+
+
+.logo {
+    width: 250px;
+}
+
+.navbar {
+    margin-right: 44%;
+    /* Isso joga o menu para o centro do header */
+    display: flex;
+    gap: 50px;
+    /* Cria um espacinho entre os links */
+    list-style: none;
+}
+
+.navbar a {
+    color: #c7dfdb;
+    font-family: "Nunito", sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+
+}
+
+.navbar a:hover {
+    transform: scale(1.2);
+    color: #fff;
+
+}
+
+h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 20vh;
+    padding-left: 83vh;
+    font-size: 135px;
+    font-family: "Cherry Bomb One", system-ui;
+    color: #ab1818;
+    text-shadow: 2px 2px 0px #ffffff, 4px 4px 0 #ffffff;
+}
+
+.bnt {
+    display: flex;
+    flex-direction: column;
+    /* Alinha a imagem acima e o botão abaixo. Se quiser lado a lado, mude para 'row' */
+    align-items: center;
+    /* Centraliza os dois horizontalmente */
+    justify-content: center;
+    /* Centraliza os dois verticalmente */
+    gap: 15px;
+    /* Cria um espaço perfeito entre a imagem e o botão */
+    /* Controla a posição do bloco todo na tela de forma segura */
+    margin-top: 100px;
+    /* Ajuste este valor para descer ou subir o bloco todo */
+}
+
+/* 2. Controla o tamanho da imagem para não quebrar o layout */
+.img-totoro {
+    max-width: 150px;
+    /* Ajuste o tamanho da imagem aqui se ela estiver muito grande */
+    height: auto;
+    margin-left: 50rem;
+    margin-bottom: 66px;
+    position: absolute;
+}
+
+/* 3. Seu botão agora limpo, sem as margens que o esmagavam */
+.btn-comecar {
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 50rem;
+    z-index: 10;
+    cursor: pointer;
+    margin-top: 1vh;
+}
+
+.btn-comecar:active {
+    transform: scale(0.95);
+    transition: transform 0.05s ease;
+}
+
+
+.divisor-linha {
+    position: absolute;
+    width: 500px;
+    margin-left: 70rem;
+    margin-bottom: 130px;
+    margin-top: -238px;
+}
+
+.subtitulo {
+    font-family: "Inter", sans-serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: #ab1818;
+    text-align: center;
+    display: block;
+    /* OBRIGATÓRIO para tags inline ocuparem a tela toda */
+    position: absolute;
+    margin-top: 75px;
+    margin-left: 74.4rem;
+    z-index: 1;
+}
